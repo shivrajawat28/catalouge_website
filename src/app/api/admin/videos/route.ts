@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       id: cleanId,
       src: src.trim(),
       title: title?.trim() || "Artisanal Brass Masterpiece",
-      description: description?.trim() || "Handcrafted antique brass sculpture in motion.",
+      description: description?.trim() || "Handcrafted  brass sculpture in motion.",
       poster: poster?.trim() || undefined,
       aspectRatio: aspectRatio || "portrait",
     };

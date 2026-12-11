@@ -79,15 +79,15 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   companyName: "ADVAITA TATTVA",
-  tagline: "Antique Brass Idol Collection",
-  shortBio: "A timeless devotional accent for your home, puja space, or thoughtful gifting. Handcrafted solid antique brass idols with custom sizes available on request.",
-  
+  tagline: "Brass Idol Collection",
+  shortBio: "A timeless devotional accent for your home, puja space, or thoughtful gifting. Handcrafted solid  brass idols with custom sizes available on request.",
+
   // Business Contact Details
   whatsappNumber: "918796486928", // 91 for India + 10-digit number
   adminPhone: "+91 8796486928",
   adminEmail: "advaitatattvaa@gmail.com",
   businessHours: "Monday to Saturday, 9:00 AM – 5:00 PM IST",
-  
+
   // PDF Catalogue Asset Path (Configured location for official brochure PDF)
   cataloguePdfPath: "/catalogue/advaita-tattva-catalogue.pdf",
 
@@ -105,7 +105,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Buddha Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "4.5 inch, 6 inch, 8 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "186 g to 330 g",
       availableSizes: [
         { height: "4.5 inch", weight: "186 g" },
@@ -127,7 +127,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Buddha Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "6 inch, 8 inch, 12 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "249 g to 787 g",
       availableSizes: [
         { height: "6 inch", weight: "249 g" },
@@ -149,7 +149,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Buddha Statues",
       tagline: "A serene symbol of wisdom, compassion, and inner peace.",
       dimension: "6 inch, 8 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "442 g to 732 g",
       availableSizes: [
         { height: "6 inch", weight: "442 g" },
@@ -170,7 +170,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Buddha Statues",
       tagline: "A serene expression of peace, mindfulness, and inner harmony for your home or meditation space.",
       dimension: "2 inch, 3 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "80 g to 104 g",
       availableSizes: [
         { height: "2 inch", weight: "80 g" },
@@ -191,7 +191,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Buddha Statues",
       tagline: "The divine embodiment of peace, inner calm and enlightenment.",
       dimension: "3 inch, 6 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "142 g to 322 g",
       availableSizes: [
         { height: "3 inch", weight: "142 g" },
@@ -216,7 +216,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "4 inch, 6 inch, 8 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "180 g to 322 g",
       availableSizes: [
         { height: "4 inch", weight: "180 g" },
@@ -238,7 +238,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "4 inch, 6 inch, 8 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "183 g to 328 g",
       availableSizes: [
         { height: "4 inch", weight: "183 g" },
@@ -260,7 +260,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "4 inch, 6 inch, 8 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "177 g to 319 g",
       availableSizes: [
         { height: "4 inch", weight: "177 g" },
@@ -282,7 +282,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "3 inch, 6 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "104 g to 189 g",
       availableSizes: [
         { height: "3 inch", weight: "104 g" },
@@ -303,7 +303,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "2 inch, 3 inch",
-      material: "Polished Antique Brass (Lost-Wax Cast)",
+      material: "Polished  Brass (Lost-Wax Cast)",
       weight: "60 g to 96 g",
       availableSizes: [
         { height: "2 inch", weight: "60 g" },
@@ -324,7 +324,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "The divine embodiment of wisdom, art and knowledge.",
       dimension: "3 inch, 6 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "109 g to 187 g",
       availableSizes: [
         { height: "3 inch", weight: "109 g" },
@@ -345,7 +345,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "3 inch, 6 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "104 g to 180 g",
       availableSizes: [
         { height: "3 inch", weight: "104 g" },
@@ -366,7 +366,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "2 inch, 2.5 inch, 3 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "60 g to 200 g",
       availableSizes: [
         { height: "2 inch (Small)", weight: "60 g" },
@@ -388,7 +388,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "4 inch, 6 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "580 g to 900 g",
       availableSizes: [
         { height: "4 inch", weight: "580 g" },
@@ -409,7 +409,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "3 inch, 6 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "400 g to 850 g",
       availableSizes: [
         { height: "3 inch", weight: "400 g" },
@@ -430,7 +430,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless devotional accent for your home, puja space, or thoughtful gifting.",
       dimension: "3 inch, 6 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "410 g to 867 g",
       availableSizes: [
         { height: "3 inch", weight: "410 g" },
@@ -451,7 +451,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A divine symbol of love, compassion, and eternal harmony.",
       dimension: "4 inch, 9 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "242 g to 700 g",
       availableSizes: [
         { height: "4 inch", weight: "242 g" },
@@ -472,7 +472,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A divine symbol of strength, devotion, courage, and protection.",
       dimension: "6 inch, 9 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "552 g to 900 g",
       availableSizes: [
         { height: "6 inch", weight: "552 g" },
@@ -493,7 +493,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A divine symbol of strength, devotion, courage, and protection.",
       dimension: "6 inch, 9 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "604 g to 962 g",
       availableSizes: [
         { height: "6 inch", weight: "604 g" },
@@ -514,7 +514,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A divine symbol of meditation, strength, and inner peace.",
       dimension: "6 inch, 9 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "502 g to 852 g",
       availableSizes: [
         { height: "6 inch", weight: "502 g" },
@@ -535,7 +535,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A divine symbol of virtue, courage, and righteousness.",
       dimension: "6 inch, 9 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "599 g to 942 g",
       availableSizes: [
         { height: "6 inch", weight: "599 g" },
@@ -556,7 +556,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A sacred symbol of devotion, strength, and unwavering faith.",
       dimension: "3 inch, 4 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "142 g to 202 g",
       availableSizes: [
         { height: "3 inch", weight: "142 g" },
@@ -577,7 +577,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A divine symbol of grace, wisdom, and spiritual abundance.",
       dimension: "6 inch, 8 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "592 g to 728 g",
       availableSizes: [
         { height: "6 inch", weight: "592 g" },
@@ -598,7 +598,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "The divine guardian of wealth, blessing prosperity and financial stability.",
       dimension: "2.5 inch, 3.25 inch, 4.25 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "95 g to 250 g",
       availableSizes: [
         { height: "2.5 inch", weight: "95 g" },
@@ -620,7 +620,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A traditional symbol of longevity, stability, and auspiciousness.",
       dimension: "2 inch, 3 inch, 4.5 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "122 g to 440 g",
       availableSizes: [
         { height: "2 inch", weight: "122 g" },
@@ -642,7 +642,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless symbol of wisdom, strength, prosperity, and good fortune.",
       dimension: "2 inch, 3 inch, 4 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "120 g to 380 g",
       availableSizes: [
         { height: "2 inch", weight: "120 g" },
@@ -664,7 +664,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A timeless symbol of divine love, devotion, and harmony.",
       dimension: "4 inch, 6 inch, 9 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "230 g to 950 g",
       availableSizes: [
         { height: "4 inch", weight: "230 g" },
@@ -686,7 +686,7 @@ export const siteConfig: SiteConfig = {
       categoryLabel: "Hindu Statues",
       tagline: "A sacred symbol of devotion, grace, and the divine presence of Lord Vishnu.",
       dimension: "2 inch, 3 inch",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "102 g to 140 g",
       availableSizes: [
         { height: "2 inch", weight: "102 g" },

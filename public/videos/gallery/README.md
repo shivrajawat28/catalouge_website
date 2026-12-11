@@ -44,7 +44,7 @@ src/config/videoGallery.ts
   id: "krishna-showcase",
   src: "krishna-showcase.mp4", // resolves to /videos/gallery/krishna-showcase.mp4
   title: "Lord Krishna — Lost-Wax Detail",
-  description: "Close-up view of hand-finished antique brass ornaments.",
+  description: "Close-up view of hand-finished  brass ornaments.",
   poster: "krishna-showcase-poster.jpg", // optional
   aspectRatio: "portrait", // "portrait" | "landscape" | "square" | "auto"
 },

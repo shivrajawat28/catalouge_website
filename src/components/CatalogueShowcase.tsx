@@ -30,7 +30,7 @@ export function CatalogueShowcase({
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [productsList, setProductsList] = useState<ProductItem[]>(siteConfig.products);
   const [categoriesList, setCategoriesList] = useState<CategoryInfo[]>([
-    { id: "buddha", label: "Buddha Statues", description: "Authentic lost-wax antique brass Buddha sculptures extracted directly from the official Advaita Tattva brochure." },
+    { id: "buddha", label: "Buddha Statues", description: "Authentic lost-wax  brass Buddha sculptures extracted directly from the official Advaita Tattva brochure." },
     { id: "hindu", label: "Hindu Statues", description: "Sacred Hindu deities and devotional idols for home, puja space, and thoughtful gifting from the Advaita Tattva brochure." },
   ]);
   const searchInputId = useId();
@@ -134,15 +134,15 @@ export function CatalogueShowcase({
   const filteredProducts = isFeaturedOnly
     ? featuredProducts
     : productsList.filter((product) => {
-        const matchesCategory =
-          activeCategory === "all" || product.category === activeCategory;
-        const matchesSearch =
-          product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          product.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          product.categoryLabel.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          product.tagline.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesCategory && matchesSearch;
-      });
+      const matchesCategory =
+        activeCategory === "all" || product.category === activeCategory;
+      const matchesSearch =
+        product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.categoryLabel.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.tagline.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
 
   const handleEnquiry = (product: ProductItem) => {
     const message = `Hello ${siteConfig.companyName}, I would like to enquire about:
@@ -171,17 +171,17 @@ Could you please share pricing and availability?`;
 
   const getCategorySubtitle = () => {
     if (isFeaturedOnly) {
-      return "Curated antique brass highlights across our Buddha and Hindu devotional collections. Explore bespoke finishes, authentic lost-wax artistry, and heirloom sizes.";
+      return "Curated  brass highlights across our Buddha and Hindu devotional collections. Explore bespoke finishes, authentic lost-wax artistry, and heirloom sizes.";
     }
     const found = categoriesList.find((c) => c.id === activeCategory);
     if (found && found.description) return found.description;
     if (activeCategory === "buddha") {
-      return "Authentic lost-wax antique brass Buddha sculptures extracted directly from the official Advaita Tattva brochure.";
+      return "Authentic lost-wax  brass Buddha sculptures extracted directly from the official Advaita Tattva brochure.";
     }
     if (activeCategory === "hindu") {
       return "Sacred Hindu deities and devotional idols for home, puja space, and thoughtful gifting from the Advaita Tattva brochure.";
     }
-    return "Explore our handcrafted antique brass idols, thoughtfully created to bring timeless artistry and spiritual elegance into your space.";
+    return "Explore our handcrafted  brass idols, silver coated thoughtfully created to bring timeless artistry and spiritual elegance into your space.";
   };
 
   const HeadingTag = headingLevel;
@@ -240,11 +240,10 @@ Could you please share pricing and availability?`;
           <button
             type="button"
             onClick={() => handleCategoryChange("all")}
-            className={`px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-200 cursor-pointer ${
-              activeCategory === "all"
-                ? "bg-[#1C1917] text-white shadow-xs"
-                : "bg-white text-[#44403C] border border-[#E7E0D4] hover:border-[#B38A38] hover:text-[#1C1917]"
-            }`}
+            className={`px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-200 cursor-pointer ${activeCategory === "all"
+              ? "bg-[#1C1917] text-white shadow-xs"
+              : "bg-white text-[#44403C] border border-[#E7E0D4] hover:border-[#B38A38] hover:text-[#1C1917]"
+              }`}
           >
             All Products <span className="opacity-70 text-[10px]">({productsList.length})</span>
           </button>
@@ -257,11 +256,10 @@ Could you please share pricing and availability?`;
                 key={cat.id}
                 type="button"
                 onClick={() => handleCategoryChange(cat.id as ProductCategory)}
-                className={`px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-200 cursor-pointer ${
-                  isSelected
-                    ? "bg-[#1C1917] text-white shadow-xs ring-2 ring-[#B38A38]/30"
-                    : "bg-white text-[#44403C] border border-[#E7E0D4] hover:border-[#B38A38] hover:text-[#1C1917]"
-                }`}
+                className={`px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-200 cursor-pointer ${isSelected
+                  ? "bg-[#1C1917] text-white shadow-xs ring-2 ring-[#B38A38]/30"
+                  : "bg-white text-[#44403C] border border-[#E7E0D4] hover:border-[#B38A38] hover:text-[#1C1917]"
+                  }`}
               >
                 {cat.label} <span className="opacity-70 text-[10px]">({count})</span>
               </button>
@@ -424,7 +422,7 @@ Could you please share pricing and availability?`;
               Explore Our Complete Collection
             </h3>
             <p className="text-sm sm:text-base text-[#44403C] leading-relaxed">
-              Discover our complete collection of handcrafted antique brass idols.
+              Discover our complete collection of handcrafted  brass idols.
             </p>
           </div>
 

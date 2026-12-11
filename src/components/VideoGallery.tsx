@@ -156,9 +156,8 @@ function VideoGalleryCard({ item }: { item: GalleryVideoItem }) {
           }}
           onPause={() => setIsPlaying(false)}
           onClick={handleTogglePlay}
-          className={`w-full h-full block cursor-pointer ${
-            isLandscape ? "object-contain" : "object-cover object-center"
-          }`}
+          className={`w-full h-full block cursor-pointer ${isLandscape ? "object-contain" : "object-cover object-center"
+            }`}
           aria-label={labelTitle}
         />
 
@@ -420,7 +419,7 @@ export function VideoGallery() {
               Craftsmanship Films Curating Soon
             </h3>
             <p className="mt-2 text-sm text-[#44403C] max-w-lg mx-auto leading-relaxed">
-              Our studio video showcase capturing lost-wax casting, antique brass
+              Our studio video showcase capturing lost-wax casting,  brass
               patina finishing, and sculptural details is being prepared for this
               collection.
             </p>

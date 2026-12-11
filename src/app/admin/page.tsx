@@ -69,12 +69,12 @@ export default function AdminDashboardPage() {
     featured: boolean;
   }>({
     name: "",
-    subtitle: "Antique Brass Idol",
+    subtitle: " Brass Idol",
     tagline: "A timeless symbol of sacred artistry and devotion.",
     category: "hindu",
     categoryLabel: "Hindu Statues",
     dimension: "Available in multiple sizes",
-    material: "Solid Antique Brass (Lost-Wax Cast)",
+    material: "Solid  Brass (Lost-Wax Cast)",
     weight: "Multiple weight tiers",
     availableSizes: [
       { height: "4 inch", weight: "230 g" },
@@ -389,12 +389,12 @@ export default function AdminDashboardPage() {
   function resetProductForm() {
     setProductForm({
       name: "",
-      subtitle: "Antique Brass Idol",
+      subtitle: " Brass Idol",
       tagline: "A timeless symbol of sacred artistry and devotion.",
       category: categories[0]?.id || "hindu",
       categoryLabel: categories[0]?.label || "Hindu Statues",
       dimension: "Available in multiple sizes",
-      material: "Solid Antique Brass (Lost-Wax Cast)",
+      material: "Solid  Brass (Lost-Wax Cast)",
       weight: "Multiple weight tiers",
       availableSizes: [
         { height: "4 inch", weight: "230 g" },
@@ -539,11 +539,10 @@ export default function AdminDashboardPage() {
           <nav className="flex space-x-1 sm:space-x-4">
             <button
               onClick={() => setActiveTab("products")}
-              className={`py-3 px-3 sm:px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === "products"
+              className={`py-3 px-3 sm:px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${activeTab === "products"
                   ? "border-[#B38A38] text-[#1C1917]"
                   : "border-transparent text-[#6E655E] hover:text-[#1C1917]"
-              }`}
+                }`}
             >
               <Package className="w-4 h-4 text-[#B38A38]" />
               <span>Products</span>
@@ -554,11 +553,10 @@ export default function AdminDashboardPage() {
 
             <button
               onClick={() => setActiveTab("categories")}
-              className={`py-3 px-3 sm:px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === "categories"
+              className={`py-3 px-3 sm:px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${activeTab === "categories"
                   ? "border-[#B38A38] text-[#1C1917]"
                   : "border-transparent text-[#6E655E] hover:text-[#1C1917]"
-              }`}
+                }`}
             >
               <Layers className="w-4 h-4 text-[#B38A38]" />
               <span>Categories</span>
@@ -569,11 +567,10 @@ export default function AdminDashboardPage() {
 
             <button
               onClick={() => setActiveTab("videos")}
-              className={`py-3 px-3 sm:px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === "videos"
+              className={`py-3 px-3 sm:px-4 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all flex items-center gap-2 cursor-pointer ${activeTab === "videos"
                   ? "border-[#B38A38] text-[#1C1917]"
                   : "border-transparent text-[#6E655E] hover:text-[#1C1917]"
-              }`}
+                }`}
             >
               <Video className="w-4 h-4 text-[#B38A38]" />
               <span>Videos</span>
@@ -607,11 +604,10 @@ export default function AdminDashboardPage() {
       {/* Floating feedback message */}
       {feedback && (
         <div
-          className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl shadow-lg border flex items-center gap-2 text-xs font-medium animate-in slide-in-from-bottom duration-200 ${
-            feedback.type === "success"
+          className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl shadow-lg border flex items-center gap-2 text-xs font-medium animate-in slide-in-from-bottom duration-200 ${feedback.type === "success"
               ? "bg-emerald-50 text-emerald-800 border-emerald-200"
               : "bg-red-50 text-red-800 border-red-200"
-          }`}
+            }`}
         >
           {feedback.type === "success" ? (
             <CheckCircle className="w-4 h-4 text-emerald-600" />
@@ -889,7 +885,7 @@ export default function AdminDashboardPage() {
                         {v.title || "Artisanal Video"}
                       </h4>
                       <p className="text-[11px] text-[#6E655E] line-clamp-2 mt-1">
-                        {v.description || "Antique brass craftsmanship in motion."}
+                        {v.description || " brass craftsmanship in motion."}
                       </p>
                     </div>
 
@@ -1022,7 +1018,7 @@ export default function AdminDashboardPage() {
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Antique Brass Idol"
+                    placeholder="e.g.  Brass Idol"
                     value={productForm.subtitle}
                     onChange={(e) => setProductForm((p) => ({ ...p, subtitle: e.target.value }))}
                     className="w-full px-3 py-2 rounded-lg border border-[#D8CCBD] text-xs text-[#1C1917] focus:outline-none focus:border-[#B38A38]"

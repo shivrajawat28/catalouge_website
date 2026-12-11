@@ -176,7 +176,7 @@ async function runTests() {
 
     const hasBrandAndHeading =
       brandInfo.some((s) => s.includes("ADVAITA TATTVA")) &&
-      h1Styles.text.toUpperCase().includes("ANTIQUE BRASS IDOL COLLECTION");
+      h1Styles.text.toUpperCase().includes(" BRASS IDOL COLLECTION");
 
     if (isStyled && isNotDefaultBlue && hasBrandAndHeading) {
       results.testB_css_and_rendering.status = "PASS";
@@ -293,7 +293,7 @@ async function runTests() {
       homeShowcaseAudit.buddhaCount >= 1 &&
       homeShowcaseAudit.hinduCount >= 1 &&
       homeShowcaseAudit.ctaHeading === "Explore Our Complete Collection" &&
-      homeShowcaseAudit.ctaText === "Discover our complete collection of handcrafted antique brass idols." &&
+      homeShowcaseAudit.ctaText === "Discover our complete collection of handcrafted  brass idols." &&
       homeShowcaseAudit.ctaBtnText === "View All Products" &&
       homeShowcaseAudit.ctaHref === "/products";
 
@@ -535,8 +535,8 @@ async function runTests() {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded" });
 
-    // 1. Contact Us Modal
-    const contactBtn = await page.$("header button:has-text('Contact Us')");
+    // 1. Inquiry for Bulk/B2B Modal
+    const contactBtn = await page.$("header button:has-text('Inquiry for Bulk/B2B')");
     if (contactBtn) {
       await contactBtn.click();
       await page.waitForTimeout(200);
@@ -544,7 +544,7 @@ async function runTests() {
         const d = document.querySelector("dialog[open]");
         return !!d;
       });
-      results.testG_functional_interactions.details.push(`Contact Us button opens dialog: ${isContactDialogOpen}`);
+      results.testG_functional_interactions.details.push(`Inquiry for Bulk/B2B button opens dialog: ${isContactDialogOpen}`);
       await page.keyboard.press("Escape");
     }
 
@@ -774,8 +774,8 @@ async function runTests() {
       await page.screenshot({ path: path.join(OUTPUT_DIR, "desktop_1440_catalogue_clean.png"), fullPage: false });
     }
 
-    // 2. Test Contact Us modal email, studio hours, and address absence
-    const navContactBtn = await page.$("header button:has-text('Contact Us')");
+    // 2. Test Inquiry for Bulk/B2B modal email, studio hours, and address absence
+    const navContactBtn = await page.$("header button:has-text('Inquiry for Bulk/B2B')");
     let contactModalData = null;
     if (navContactBtn) {
       await navContactBtn.click();
@@ -876,7 +876,7 @@ async function runTests() {
     // Test J: About Us Redesign & Dedicated Catalogue Section
     // -------------------------------------------------------------
     console.log("Running Test J: About Us Redesign & Dedicated Catalogue Section...");
-    
+
     // --- Part 1: Verify Redesigned About Us Page ---
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${BASE_URL}/about`, { waitUntil: "domcontentloaded" });
@@ -916,13 +916,13 @@ async function runTests() {
     const exploreHref = aboutExploreBtn ? await aboutExploreBtn.getAttribute("href") : null;
     results.testJ_about_redesign_and_catalogue_section.details.push(`About page Explore Collection button href: ${exploreHref}`);
 
-    const aboutContactBtn = await page.$("section:has-text('Discover the Art of Indian Heritage') button:has-text('Contact Us')");
+    const aboutContactBtn = await page.$("section:has-text('Discover the Art of Indian Heritage') button:has-text('Inquiry for Bulk/B2B')");
     let aboutContactOpensModal = false;
     if (aboutContactBtn) {
       await aboutContactBtn.click();
       await page.waitForTimeout(200);
       aboutContactOpensModal = await page.evaluate(() => !!document.querySelector("dialog[open]"));
-      results.testJ_about_redesign_and_catalogue_section.details.push(`About page Contact Us button opens dialog: ${aboutContactOpensModal}`);
+      results.testJ_about_redesign_and_catalogue_section.details.push(`About page Inquiry for Bulk/B2B button opens dialog: ${aboutContactOpensModal}`);
       await page.keyboard.press("Escape");
       await page.waitForTimeout(200);
     }
@@ -1385,7 +1385,7 @@ async function runTests() {
       videoGalleryAudit.footerAfterVg &&
       videoGalleryAudit.heading === "The Art in Motion" &&
       videoGalleryAudit.subtitle ===
-        "Experience the beauty, craftsmanship and timeless details of our handcrafted brass sculptures." &&
+      "Experience the beauty, craftsmanship and timeless details of our handcrafted brass sculptures." &&
       videoGalleryAudit.videoCount === 14 &&
       !videoGalleryAudit.hasCuratingPlaceholder &&
       carouselDesktopAudit?.singleHorizontalRow &&
@@ -1475,7 +1475,7 @@ async function runTests() {
     await page.waitForFunction(() => {
       const img = document.querySelector("footer img[src*='advaita-tattva-logo']");
       return !!img && img.complete && img.naturalWidth > 0;
-    }, { timeout: 5000 }).catch(() => {});
+    }, { timeout: 5000 }).catch(() => { });
     await page.waitForTimeout(200);
     const footerAudit = await page.evaluate(() => {
       const footerImg = document.querySelector("footer img[src*='advaita-tattva-logo']");

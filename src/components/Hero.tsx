@@ -83,12 +83,12 @@ export function Hero() {
 
               {/* Supporting Description */}
               <p className="text-sm sm:text-base lg:text-lg text-[#44403C] font-light max-w-xl leading-relaxed">
-                A timeless devotional accent for your home, puja space, or thoughtful gifting. Handcrafted solid antique brass idols — custom sizes are available on request.
+                & Silver-Coated Brass Idols for wholesalers, retailers and bulk buyers. Wide range of designs, multiple sizes, custom orders and flexible bulk supply.
               </p>
 
               {/* Two Primary Actions */}
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3.5">
-                {/* 1. View PDF Catalogue (with direct download companion) */}
+                {/* 1. EXPLORE OUR COLLECTION (with direct download companion) */}
                 <div className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-start rounded-full bg-[#1C1917] text-white shadow-md hover:bg-[#292524] transition-all">
                   <a
                     href={siteConfig.cataloguePdfPath}
@@ -97,7 +97,7 @@ export function Hero() {
                     className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-center"
                   >
                     <FileText className="w-4 h-4 text-[#C5A059]" />
-                    <span>View PDF Catalogue</span>
+                    <span>EXPLORE OUR COLLECTION</span>
                     <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
                   </a>
 
@@ -114,13 +114,13 @@ export function Hero() {
                   </a>
                 </div>
 
-                {/* 2. Contact Us */}
+                {/* 2. Inquiry for Bulk/B2B */}
                 <button
                   type="button"
                   onClick={() => setIsContactOpen(true)}
                   className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-[#D8CCBD] bg-white text-xs font-semibold tracking-wider uppercase text-[#1C1917] hover:border-[#B38A38] hover:text-[#B38A38] hover:shadow-xs transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  Contact Us
+                  Inquiry for Bulk/B2B
                 </button>
               </div>
 
@@ -128,7 +128,7 @@ export function Hero() {
               <div className="pt-6 border-t border-[#E7E0D4] grid grid-cols-3 gap-2 sm:gap-4 max-w-lg text-[11px] sm:text-xs text-[#44403C]">
                 <div>
                   <p className="font-serif font-bold text-[#1C1917] text-sm sm:text-base">100%</p>
-                  <p className="text-[10px] sm:text-[11px] text-[#785A1D]">Solid Antique Brass</p>
+                  <p className="text-[10px] sm:text-[11px] text-[#785A1D]">Solid Brass Idol</p>
                 </div>
                 <div>
                   <p className="font-serif font-bold text-[#1C1917] text-sm sm:text-base">2 Categories</p>
@@ -143,7 +143,7 @@ export function Hero() {
 
             {/* Right Column: Vertical 9:16 Smartphone-Sized Video Showcase with Ambient Brass Atmosphere (5 cols on lg) */}
             <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end py-2 sm:py-4">
-              {/* Premium Ambient Antique Brass Aura & Blurred Silhouettes (Behind Video) */}
+              {/* Premium Ambient  Brass Aura & Blurred Silhouettes (Behind Video) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -m-8 sm:-m-12 flex items-center justify-center overflow-visible select-none z-0"
@@ -151,11 +151,11 @@ export function Hero() {
                 {/* 1. Warm Golden Light Gradient Halo (Diffuse Radial Aura) */}
                 <div className="absolute w-[340px] sm:w-[440px] md:w-[480px] lg:w-[520px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,rgba(212,178,111,0.28)_0%,rgba(244,235,215,0.48)_38%,rgba(250,248,245,0)_72%)] blur-2xl sm:blur-3xl animate-ambient-pulse" />
 
-                {/* 2. Concentric Antique Brass Prabhavali Rings (Temple Halo Motifs) */}
+                {/* 2. Concentric  Brass Prabhavali Rings (Temple Halo Motifs) */}
                 <div className="absolute w-[290px] sm:w-[360px] md:w-[390px] lg:w-[420px] aspect-square rounded-full border border-[#B38A38]/20 animate-spin-ultra-slow" />
                 <div className="absolute w-[330px] sm:w-[410px] md:w-[440px] lg:w-[480px] aspect-square rounded-full border border-dashed border-[#C5A059]/15 animate-reverse-spin-slow" />
 
-                {/* 3. Subtle Antique Brass Sculpture Silhouette 1 (Top-Left Shoulder: Buddha under Bodhi Tree Canopy) */}
+                {/* 3. Subtle  Brass Sculpture Silhouette 1 (Top-Left Shoulder: Buddha under Bodhi Tree Canopy) */}
                 <div className="absolute -top-4 -left-4 sm:-top-8 sm:-left-8 w-40 sm:w-52 aspect-square opacity-20 sm:opacity-22 blur-2xl animate-float-drift">
                   <Image
                     src="/products/buddha-bodhi-tree.jpg"
@@ -167,7 +167,7 @@ export function Hero() {
                   />
                 </div>
 
-                {/* 4. Subtle Antique Brass Sculpture Silhouette 2 (Bottom-Right Shoulder: Lord Ganesha Ornate Arch) */}
+                {/* 4. Subtle  Brass Sculpture Silhouette 2 (Bottom-Right Shoulder: Lord Ganesha Ornate Arch) */}
                 <div className="absolute -bottom-4 -right-4 sm:-bottom-8 sm:-right-8 w-40 sm:w-52 aspect-square opacity-18 sm:opacity-20 blur-2xl animate-float-drift-reverse">
                   <Image
                     src="/products/lord-ganesha.jpg"
@@ -203,7 +203,7 @@ export function Hero() {
                     disablePictureInPicture
                     onPlay={() => setAutoplayBlocked(false)}
                     className="w-full h-full object-cover block"
-                    aria-label="Advaita Tattva antique brass idol craftsmanship showcase"
+                    aria-label="Advaita Tattva  brass idol craftsmanship showcase"
                   />
 
                   {/* Subtle fallback play button shown only if browser autoplay is restricted */}

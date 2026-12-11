@@ -21,7 +21,7 @@ const DEFAULT_CATEGORIES: CustomCategory[] = [
   {
     id: "buddha",
     label: "Buddha Statues",
-    description: "Authentic lost-wax antique brass Buddha sculptures extracted directly from the official Advaita Tattva brochure.",
+    description: "Authentic lost-wax  brass Buddha sculptures extracted directly from the official Advaita Tattva brochure.",
     isCustom: false,
   },
   {

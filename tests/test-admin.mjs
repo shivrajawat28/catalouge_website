@@ -80,7 +80,7 @@ async function runAdminTests() {
 
     // Fill product form
     await page.fill('input[placeholder="e.g. Radha Krishna"]', "Handcrafted Brass Temple Bell");
-    await page.fill('input[placeholder="e.g. Antique Brass Idol"]', "Sacred Ritual Bell with Garuda Finial");
+    await page.fill('input[placeholder="e.g.  Brass Idol"]', "Sacred Ritual Bell with Garuda Finial");
     await page.fill('input[placeholder="e.g. A timeless symbol of divine love, devotion, and harmony."]', "Resonant bell crafted for auspicious puja rituals.");
     await page.fill('textarea[placeholder="Describe the posture, devotional significance, casting details..."]', "Handcrafted solid brass bell producing clear, long-resonating acoustic vibrations.");
     await page.fill('input[placeholder="/images/products/my-statue.jpg"]', "/images/products/radha-krishna.jpg");
@@ -102,7 +102,7 @@ async function runAdminTests() {
     await page.fill('input[placeholder="e.g. /videos/gallery/my-video.mp4 or WhatsApp Video 2026-..."]', "lost-wax-casting-quenching.mp4");
     await page.fill('input[placeholder="e.g. posters/poster-15.jpg"]', "posters/poster-14.jpg");
     await page.fill('input[placeholder="e.g. Brass Polishing & Detailing"]', "Artisan Metal Polishing");
-    await page.fill('textarea[placeholder="Editorial caption displayed under the video frame..."]', "Carefully buffing intricate relief carvings to achieve an heirloom antique luster.");
+    await page.fill('textarea[placeholder="Editorial caption displayed under the video frame..."]', "Carefully buffing intricate relief carvings to achieve an heirloom  luster.");
     await page.click('button:has-text("Add Video")');
 
     await page.waitForSelector("text=Artisan Metal Polishing", { timeout: 8000 });

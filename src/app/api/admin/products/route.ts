@@ -64,12 +64,12 @@ export async function POST(req: NextRequest) {
       id: cleanId,
       name: name.trim(),
       title: name.trim(),
-      subtitle: subtitle?.trim() || "Antique Brass Idol",
+      subtitle: subtitle?.trim() || " Brass Idol",
       category: category.trim(),
       categoryLabel: categoryLabel?.trim() || (category === "buddha" ? "Buddha Statues" : category === "hindu" ? "Hindu Statues" : name),
       tagline: tagline?.trim() || "A timeless symbol of sacred artistry and devotion.",
       dimension: dimension?.trim() || "Available in multiple bespoke sizes",
-      material: material?.trim() || "Solid Antique Brass (Lost-Wax Cast)",
+      material: material?.trim() || "Solid  Brass (Lost-Wax Cast)",
       weight: weight?.trim() || "Multiple weight tiers",
       availableSizes: Array.isArray(availableSizes) && availableSizes.length > 0
         ? availableSizes

@@ -94,31 +94,28 @@ export function Header() {
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium whitespace-nowrap">
             <Link
               href="/"
-              className={`transition-colors py-1 relative ${
-                pathname === "/"
-                  ? "text-[#1C1917] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#B38A38]"
-                  : "text-[#44403C] hover:text-[#1C1917]"
-              }`}
+              className={`transition-colors py-1 relative ${pathname === "/"
+                ? "text-[#1C1917] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#B38A38]"
+                : "text-[#44403C] hover:text-[#1C1917]"
+                }`}
             >
               Home
             </Link>
             <Link
               href="/products"
-              className={`transition-colors py-1 relative ${
-                pathname === "/products"
-                  ? "text-[#1C1917] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#B38A38]"
-                  : "text-[#44403C] hover:text-[#1C1917]"
-              }`}
+              className={`transition-colors py-1 relative ${pathname === "/products"
+                ? "text-[#1C1917] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#B38A38]"
+                : "text-[#44403C] hover:text-[#1C1917]"
+                }`}
             >
               All Products
             </Link>
             <Link
               href="/about"
-              className={`transition-colors py-1 relative ${
-                pathname === "/about"
-                  ? "text-[#1C1917] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#B38A38]"
-                  : "text-[#44403C] hover:text-[#1C1917]"
-              }`}
+              className={`transition-colors py-1 relative ${pathname === "/about"
+                ? "text-[#1C1917] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#B38A38]"
+                : "text-[#44403C] hover:text-[#1C1917]"
+                }`}
             >
               About Us
             </Link>
@@ -131,11 +128,10 @@ export function Header() {
                 aria-expanded={categoryMenuOpen}
                 aria-haspopup="true"
                 aria-label="Statue Categories Menu"
-                className={`p-2 rounded-full border transition-all duration-200 cursor-pointer flex items-center justify-center ${
-                  categoryMenuOpen
-                    ? "bg-[#1C1917] text-white border-[#1C1917] shadow-sm"
-                    : "bg-white text-[#1C1917] border-[#D8CCBD] hover:border-[#B38A38] hover:text-[#B38A38]"
-                }`}
+                className={`p-2 rounded-full border transition-all duration-200 cursor-pointer flex items-center justify-center ${categoryMenuOpen
+                  ? "bg-[#1C1917] text-white border-[#1C1917] shadow-sm"
+                  : "bg-white text-[#1C1917] border-[#D8CCBD] hover:border-[#B38A38] hover:text-[#B38A38]"
+                  }`}
                 title="Browse Statue Categories"
               >
                 <MoreVertical className="w-4 h-4" />
@@ -229,13 +225,13 @@ export function Header() {
               </a>
             </div>
 
-            {/* Contact Us Modal Trigger */}
+            {/* Inquiry for Bulk/B2B Modal Trigger */}
             <button
               type="button"
               onClick={() => setIsContactOpen(true)}
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#1C1917] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#292524] hover:shadow-md transition-all active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#B38A38] cursor-pointer"
             >
-              Contact Us
+              Inquiry for Bulk/B2B
             </button>
           </div>
 
@@ -289,7 +285,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg text-[#1C1917] hover:bg-[#EAE3D7] transition-colors"
-              aria-label="View PDF Catalogue"
+              aria-label="EXPLORE OUR COLLECTION"
             >
               <FileText className="w-5 h-5 text-[#B38A38]" />
             </a>
@@ -313,33 +309,30 @@ export function Header() {
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${
-                  pathname === "/"
-                    ? "bg-[#EAE3D7] text-[#1C1917] font-semibold"
-                    : "text-[#44403C] hover:bg-[#F5F1EB]"
-                }`}
+                className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${pathname === "/"
+                  ? "bg-[#EAE3D7] text-[#1C1917] font-semibold"
+                  : "text-[#44403C] hover:bg-[#F5F1EB]"
+                  }`}
               >
                 Home
               </Link>
               <Link
                 href="/products"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${
-                  pathname === "/products"
-                    ? "bg-[#EAE3D7] text-[#1C1917] font-semibold"
-                    : "text-[#44403C] hover:bg-[#F5F1EB]"
-                }`}
+                className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${pathname === "/products"
+                  ? "bg-[#EAE3D7] text-[#1C1917] font-semibold"
+                  : "text-[#44403C] hover:bg-[#F5F1EB]"
+                  }`}
               >
                 All Products
               </Link>
               <Link
                 href="/about"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${
-                  pathname === "/about"
-                    ? "bg-[#EAE3D7] text-[#1C1917] font-semibold"
-                    : "text-[#44403C] hover:bg-[#F5F1EB]"
-                }`}
+                className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${pathname === "/about"
+                  ? "bg-[#EAE3D7] text-[#1C1917] font-semibold"
+                  : "text-[#44403C] hover:bg-[#F5F1EB]"
+                  }`}
               >
                 About Us
               </Link>
@@ -377,7 +370,7 @@ export function Header() {
                   className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#D8CCBD] bg-white text-xs font-semibold tracking-wider uppercase text-[#1C1917]"
                 >
                   <FileText className="w-4 h-4 text-[#B38A38]" />
-                  <span>View PDF</span>
+                  <span>VIEW MINIATURE PDF</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
                 </a>
 
@@ -400,7 +393,7 @@ export function Header() {
                 }}
                 className="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[#1C1917] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#292524] transition-colors"
               >
-                Contact Us
+                Inquiry for Bulk/B2B
               </button>
             </div>
           </div>

@@ -73,7 +73,7 @@ export default function AboutPage() {
                   <div className="relative aspect-square w-full bg-[#FAF8F5] rounded-2xl flex items-center justify-center p-6 overflow-hidden border border-[#F0EAE1]">
                     <Image
                       src="/products/buddha-bodhi-tree.jpg"
-                      alt="Buddha under Bodhi Tree - Advaita Tattva authentic antique brass sculpture"
+                      alt="Buddha under Bodhi Tree - Advaita Tattva authentic  brass sculpture"
                       width={500}
                       height={500}
                       priority
@@ -89,7 +89,7 @@ export default function AboutPage() {
                       Authentic Indian Metalcraft
                     </p>
                     <p className="text-xs text-[#785A1D] italic">
-                      Sculpted with devotion, cast in antique brass
+                      Sculpted with devotion, cast in  brass
                     </p>
                   </div>
                 </div>
@@ -389,7 +389,7 @@ export default function AboutPage() {
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-[#D8CCBD] bg-[#FAF8F5] text-[#1C1917] text-xs font-semibold tracking-wider uppercase hover:border-[#B38A38] hover:text-[#B38A38] transition-all shadow-2xs cursor-pointer"
               >
                 <Mail className="w-4 h-4 text-[#B38A38]" />
-                <span>Contact Us</span>
+                <span>Inquiry for Bulk/B2B</span>
               </button>
             </div>
           </div>

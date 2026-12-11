@@ -49,7 +49,7 @@ export const videoGalleryConfig: VideoGalleryConfig = {
    *   id: "ganesha-showcase",
    *   src: "ganesha-showcase.mp4",
    *   title: "Lord Ganesha — Lost-Wax Detail",
-   *   description: "Intricate hand-finished antique patina and lotus pedestal carvings.",
+   *   description: "Intricate hand-finished  patina and lotus pedestal carvings.",
    *   poster: "ganesha-poster.jpg",
    *   aspectRatio: "portrait", // "portrait" | "landscape" | "square" | "auto"
    * },
@@ -60,7 +60,7 @@ export const videoGalleryConfig: VideoGalleryConfig = {
       src: "WhatsApp Video 2026-11-10 at 17.14.54.mp4",
       title: "Muchalinda Buddha — Lost-Wax Prototype",
       description:
-        "From sculptural wax master to cast antique brass, capturing fine Serpent canopy details.",
+        "From sculptural wax master to cast  brass, capturing fine Serpent canopy details.",
       poster: "posters/poster-01.jpg",
       aspectRatio: "portrait",
     },
@@ -69,7 +69,7 @@ export const videoGalleryConfig: VideoGalleryConfig = {
       src: "WhatsApp Video 2026-11-10 at 17.14.55.mp4",
       title: "Seated Lord Hanuman on Carved Plinth",
       description:
-        "Hand-finished antique brass Hanuman with gada resting on an engraved chawki dais.",
+        "Hand-finished  brass Hanuman with gada resting on an engraved chawki dais.",
       poster: "posters/poster-02.jpg",
       aspectRatio: "portrait",
     },
@@ -87,7 +87,7 @@ export const videoGalleryConfig: VideoGalleryConfig = {
       src: "WhatsApp Video 2026-11-10 at 17.15.11.mp4",
       title: "Lord Jagannath, Balabhadra & Subhadra Trio",
       description:
-        "Sacred Puri triad in solid antique brass with crisp facial detailing and arched framing.",
+        "Sacred Puri triad in solid  brass with crisp facial detailing and arched framing.",
       poster: "posters/poster-04.jpg",
       aspectRatio: "portrait",
     },
@@ -105,7 +105,7 @@ export const videoGalleryConfig: VideoGalleryConfig = {
       src: "WhatsApp Video 2026-11-10 at 17.15.28.mp4",
       title: "Ten-Armed Maa Durga on Lion",
       description:
-        "Studio showcase rotating a deeply sculpted antique brass Maa Durga murti.",
+        "Studio showcase rotating a deeply sculpted  brass Maa Durga murti.",
       poster: "posters/poster-06.jpg",
       aspectRatio: "portrait",
     },
@@ -132,7 +132,7 @@ export const videoGalleryConfig: VideoGalleryConfig = {
       src: "WhatsApp Video 2026-11-10 at 17.15.39.mp4",
       title: "Kamadhenu & Brass Murti Studio Arrangement",
       description:
-        "Wide table overview featuring sacred Kamadhenu cow alongside classic antique brass idols.",
+        "Wide table overview featuring sacred Kamadhenu cow alongside classic  brass idols.",
       poster: "posters/poster-09.jpg",
       aspectRatio: "landscape",
     },
@@ -177,7 +177,7 @@ export const videoGalleryConfig: VideoGalleryConfig = {
       src: "lost-wax-casting-quenching.mp4",
       title: "Lost-Wax Casting & Water Quenching",
       description:
-        "Master artisan retrieving freshly cast antique brass idol from the cooling bath, revealing raw intricate bronze details.",
+        "Master artisan retrieving freshly cast  brass idol from the cooling bath, revealing raw intricate bronze details.",
       poster: "posters/poster-14.jpg",
       aspectRatio: "portrait",
     },
