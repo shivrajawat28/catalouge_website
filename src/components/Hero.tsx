@@ -83,7 +83,7 @@ export function Hero() {
 
               {/* Supporting Description */}
               <p className="text-sm sm:text-base lg:text-lg text-[#44403C] font-light max-w-xl leading-relaxed">
-                & Silver-Coated Brass Idols for wholesalers, retailers and bulk buyers. Wide range of designs, multiple sizes, custom orders and flexible bulk supply.
+                Antique & Silver-Coated Brass Idols for wholesalers, retailers and bulk buyers. Wide range of designs, multiple sizes, custom orders and flexible bulk supply.
               </p>
 
               {/* Two Primary Actions */}
@@ -151,7 +151,7 @@ export function Hero() {
                 {/* 1. Warm Golden Light Gradient Halo (Diffuse Radial Aura) */}
                 <div className="absolute w-[340px] sm:w-[440px] md:w-[480px] lg:w-[520px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,rgba(212,178,111,0.28)_0%,rgba(244,235,215,0.48)_38%,rgba(250,248,245,0)_72%)] blur-2xl sm:blur-3xl animate-ambient-pulse" />
 
-                {/* 2. Concentric  Brass Prabhavali Rings (Temple Halo Motifs) */}
+                {/* 2. Concentric Brass Prabhavali Rings (Temple Halo Motifs) */}
                 <div className="absolute w-[290px] sm:w-[360px] md:w-[390px] lg:w-[420px] aspect-square rounded-full border border-[#B38A38]/20 animate-spin-ultra-slow" />
                 <div className="absolute w-[330px] sm:w-[410px] md:w-[440px] lg:w-[480px] aspect-square rounded-full border border-dashed border-[#C5A059]/15 animate-reverse-spin-slow" />
 
