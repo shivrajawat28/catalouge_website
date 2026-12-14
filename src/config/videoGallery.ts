@@ -181,5 +181,68 @@ export const videoGalleryConfig: VideoGalleryConfig = {
       poster: "posters/poster-14.jpg",
       aspectRatio: "portrait",
     },
+    {
+      id: "silver-saraswati-lotus-showcase",
+      src: "showcase-2026-12-13-1.mp4",
+      title: "Silver-Coated Maa Saraswati on Lotus",
+      description:
+        "Handcrafted Goddess Saraswati idol with Veena seated on a sculpted lotus pedestal in lustrous silver finish.",
+      poster: "posters/poster-15.jpg",
+      aspectRatio: "portrait",
+    },
+    {
+      id: "silver-ganesha-octagonal-plinth",
+      src: "showcase-2026-12-13-2.mp4",
+      title: "Silver-Coated Lord Ganesha Idol",
+      description:
+        "Four-armed Vignaharta Ganesha resting on an engraved octagonal pedestal with fine crown and ornament detailing.",
+      poster: "posters/poster-16.jpg",
+      aspectRatio: "portrait",
+    },
+    {
+      id: "silver-hanuman-seated-plinth",
+      src: "showcase-2026-12-13-3.mp4",
+      title: "Silver-Coated Seated Lord Hanuman",
+      description:
+        "Lord Hanuman seated in blessing mudra with sacred Gada upon a carved rectangular plinth in silver finish.",
+      poster: "posters/poster-17.jpg",
+      aspectRatio: "portrait",
+    },
+    {
+      id: "silver-devi-lotus-showcase",
+      src: "showcase-2026-12-13-4.mp4",
+      title: "Silver-Coated Devi Idol on Lotus Pedestal",
+      description:
+        "Intricately detailed four-armed Goddess idol seated on a lotus base in antique-oxidized silver finish.",
+      poster: "posters/poster-18.jpg",
+      aspectRatio: "portrait",
+    },
+    {
+      id: "antique-brass-saraswati-miniature",
+      src: "showcase-2026-12-11-1.mp4",
+      title: "Antique Brass Maa Saraswati Miniature",
+      description:
+        "Hand-finished antique brass Saraswati sculpture holding the Veena on a beaded circular pedestal.",
+      poster: "posters/poster-19.jpg",
+      aspectRatio: "landscape",
+    },
+    {
+      id: "kneeling-hanuman-anjali-mudra",
+      src: "showcase-2026-12-11-2.mp4",
+      title: "Kneeling Lord Hanuman in Anjali Mudra",
+      description:
+        "Devotional brass sculpture of Lord Hanuman kneeling with folded hands and resting Gada.",
+      poster: "posters/poster-20.jpg",
+      aspectRatio: "portrait",
+    },
+    {
+      id: "antique-brass-ganesha-lotus",
+      src: "showcase-2026-12-11-3.mp4",
+      title: "Antique Brass Lord Ganesha on Lotus",
+      description:
+        "Compact antique brass Ganesha seated on a full-bloom lotus pedestal holding modak and parashu.",
+      poster: "posters/poster-21.jpg",
+      aspectRatio: "portrait",
+    },
   ],
 };

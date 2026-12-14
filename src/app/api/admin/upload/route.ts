@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import os from "os";
 import { verifySessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -30,12 +31,13 @@ export async function POST(req: NextRequest) {
 
     // Sanitize filename
     const originalName = file.name || "upload";
-    const extension = path.extname(originalName) || "";
-    const baseName = path
-      .basename(originalName, extension)
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]/g, "-")
-      .slice(0, 50);
+    const extension = path.extname(originalName) || (file.type.startsWith("video/") ? ".mp4" : ".jpg");
+    const baseName =
+      path
+        .basename(originalName, path.extname(originalName))
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "-")
+        .slice(0, 50) || "upload";
 
     const uniqueFilename = `${baseName}-${Date.now()}${extension}`;
     const uploadDir = path.join(process.cwd(), "public", "uploads", targetFolder);
@@ -49,15 +51,25 @@ export async function POST(req: NextRequest) {
       const filePath = path.join(uploadDir, uniqueFilename);
       fs.writeFileSync(filePath, buffer);
     } catch (fsErr) {
-      console.warn("[upload] Filesystem write failed, using base64 fallback:", fsErr);
-      // For images and posters, fallback to base64 Data URL so it is fully usable
-      if (file.type.startsWith("image/")) {
-        savedUrl = `data:${file.type};base64,${buffer.toString("base64")}`;
-      } else {
-        return NextResponse.json(
-          { error: "Could not save video to server storage" },
-          { status: 500 }
-        );
+      console.warn("[upload] Primary public/uploads write failed, trying /tmp fallback:", fsErr);
+      try {
+        const tmpDir = path.join(os.tmpdir(), "advaita-uploads", targetFolder);
+        if (!fs.existsSync(tmpDir)) {
+          fs.mkdirSync(tmpDir, { recursive: true });
+        }
+        const tmpFilePath = path.join(tmpDir, uniqueFilename);
+        fs.writeFileSync(tmpFilePath, buffer);
+        savedUrl = `/api/media/${targetFolder}/${uniqueFilename}`;
+      } catch (tmpErr) {
+        console.warn("[upload] /tmp write failed, trying base64 fallback:", tmpErr);
+        if (file.type.startsWith("image/") || (file.type.startsWith("video/") && buffer.length <= 4 * 1024 * 1024)) {
+          savedUrl = `data:${file.type};base64,${buffer.toString("base64")}`;
+        } else {
+          return NextResponse.json(
+            { error: "Could not save file to server storage. Please use a smaller file (<= 4MB) or paste a direct URL." },
+            { status: 500 }
+          );
+        }
       }
     }
 

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import os from "os";
 import { siteConfig, ProductItem } from "@/config/siteConfig";
 import { videoGalleryConfig, GalleryVideoItem } from "@/config/videoGallery";
 
@@ -33,6 +34,7 @@ const DEFAULT_CATEGORIES: CustomCategory[] = [
 ];
 
 const DATA_FILE_PATH = path.join(process.cwd(), "data", "catalog-store.json");
+const TMP_DATA_FILE_PATH = path.join(os.tmpdir(), "advaita-catalog-store.json");
 
 // In-memory cache for fast SSR and serverless response
 let memoryStore: CatalogStoreData | null = null;
@@ -52,8 +54,14 @@ export function loadCatalogStore(): CatalogStoreData {
   }
 
   try {
-    if (fs.existsSync(DATA_FILE_PATH)) {
-      const raw = fs.readFileSync(DATA_FILE_PATH, "utf8");
+    const readPath = fs.existsSync(TMP_DATA_FILE_PATH)
+      ? TMP_DATA_FILE_PATH
+      : fs.existsSync(DATA_FILE_PATH)
+        ? DATA_FILE_PATH
+        : null;
+
+    if (readPath) {
+      const raw = fs.readFileSync(readPath, "utf8");
       const parsed: CatalogStoreData = JSON.parse(raw);
 
       // Validate and ensure default categories exist
@@ -116,8 +124,14 @@ export function saveCatalogStore(data: CatalogStoreData): boolean {
     fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(data, null, 2), "utf8");
     return true;
   } catch (err) {
-    console.warn("[catalogStore] Write to file failed (in-memory preserved):", err);
-    return false;
+    console.warn("[catalogStore] Primary write failed, trying /tmp fallback:", err);
+    try {
+      fs.writeFileSync(TMP_DATA_FILE_PATH, JSON.stringify(data, null, 2), "utf8");
+      return true;
+    } catch (tmpErr) {
+      console.warn("[catalogStore] /tmp write failed (in-memory preserved):", tmpErr);
+      return false;
+    }
   }
 }
 

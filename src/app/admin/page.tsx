@@ -21,6 +21,7 @@ import {
   X,
   Eye,
   RefreshCw,
+  Pencil,
 } from "lucide-react";
 import { ProductItem, ProductSizeOption } from "@/config/siteConfig";
 import { GalleryVideoItem } from "@/config/videoGallery";
@@ -49,6 +50,7 @@ export default function AdminDashboardPage() {
 
   // Modals
   const [isProductModalOpen, setIsProductModalOpen] = useState(false);
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
@@ -173,6 +175,12 @@ export default function AdminDashboardPage() {
 
   // Upload helper
   async function uploadFile(file: File, folder: "products" | "videos" | "posters"): Promise<string> {
+    if (file.size > 4.2 * 1024 * 1024) {
+      throw new Error(
+        "File is larger than 4MB. Please compress it under 4MB or paste a direct video/image URL below."
+      );
+    }
+
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folder", folder);
@@ -181,8 +189,17 @@ export default function AdminDashboardPage() {
       method: "POST",
       body: formData,
     });
-    const data = await res.json();
-    if (!res.ok) {
+    const text = await res.text();
+    let data: { url?: string; error?: string } = {};
+    try {
+      data = JSON.parse(text);
+    } catch {
+      if (res.status === 413) {
+        throw new Error("File exceeds server 4.5MB limit. Please compress or paste a URL.");
+      }
+      throw new Error("Upload failed due to an unexpected server response.");
+    }
+    if (!res.ok || !data.url) {
       throw new Error(data.error || "Upload failed");
     }
     return data.url;
@@ -239,7 +256,31 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Handle Product Save
+  // Open modal in Edit mode
+  const openEditProductModal = (product: ProductItem) => {
+    setEditingProductId(product.id);
+    setProductForm({
+      id: product.id,
+      name: product.name,
+      subtitle: product.subtitle || "Antique Brass Idol",
+      tagline: product.tagline || "",
+      category: product.category,
+      categoryLabel: product.categoryLabel,
+      dimension: product.dimension || "Available in multiple sizes",
+      material: product.material || "Solid Antique Brass (Lost-Wax Cast)",
+      weight: product.weight || "Multiple weight tiers",
+      availableSizes:
+        Array.isArray(product.availableSizes) && product.availableSizes.length > 0
+          ? product.availableSizes
+          : [{ height: "Custom Size", weight: "On Request" }],
+      description: product.description || "",
+      image: product.image,
+      featured: Boolean(product.featured),
+    });
+    setIsProductModalOpen(true);
+  };
+
+  // Handle Product Save (Create or Update)
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!productForm.name || !productForm.image || !productForm.category) {
@@ -252,11 +293,15 @@ export default function AdminDashboardPage() {
       const catObj = categories.find((c) => c.id === productForm.category);
       const catLabel = catObj ? catObj.label : productForm.categoryLabel || "Collection Item";
 
+      const isEditing = Boolean(editingProductId);
       const res = await fetch("/api/admin/products", {
-        method: "POST",
+        method: isEditing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...productForm,
+          id: editingProductId || productForm.id,
+          name: productForm.name.trim(),
+          title: productForm.name.trim(),
           categoryLabel: catLabel,
         }),
       });
@@ -264,8 +309,14 @@ export default function AdminDashboardPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save product");
 
-      showFeedback("success", `Product "${productForm.name}" saved successfully!`);
+      showFeedback(
+        "success",
+        isEditing
+          ? `Product "${productForm.name}" updated successfully!`
+          : `Product "${productForm.name}" saved successfully!`
+      );
       setIsProductModalOpen(false);
+      setEditingProductId(null);
       resetProductForm();
       loadAllData();
     } catch (err: unknown) {
@@ -662,6 +713,7 @@ export default function AdminDashboardPage() {
               {/* Add Product Button */}
               <button
                 onClick={() => {
+                  setEditingProductId(null);
                   resetProductForm();
                   setIsProductModalOpen(true);
                 }}
@@ -711,7 +763,7 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-[#F2ECE4] flex items-center justify-between">
+                    <div className="mt-3 pt-3 border-t border-[#F2ECE4] flex items-center justify-between gap-2">
                       <Link
                         href={`/products?category=${p.category}`}
                         target="_blank"
@@ -721,13 +773,24 @@ export default function AdminDashboardPage() {
                         <span>View</span>
                       </Link>
 
-                      <button
-                        onClick={() => handleDeleteProduct(p.id, p.name)}
-                        className="text-red-600 hover:text-red-800 p-1 rounded hover:bg-red-50 transition-colors cursor-pointer"
-                        title="Delete product"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => openEditProductModal(p)}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium text-[#785A1D] hover:text-[#1C1917] hover:bg-[#FAF8F5] border border-transparent hover:border-[#E7E0D4] transition-colors cursor-pointer"
+                          title="Edit product"
+                        >
+                          <Pencil className="w-3 h-3" />
+                          <span>Edit</span>
+                        </button>
+
+                        <button
+                          onClick={() => handleDeleteProduct(p.id, p.name)}
+                          className="text-red-600 hover:text-red-800 p-1 rounded hover:bg-red-50 transition-colors cursor-pointer"
+                          title="Delete product"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -920,11 +983,14 @@ export default function AdminDashboardPage() {
               <div className="flex items-center gap-2">
                 <Package className="w-5 h-5 text-[#B38A38]" />
                 <h3 className="font-serif text-lg font-bold text-[#1C1917]">
-                  Add New Product to Catalogue
+                  {editingProductId ? "Edit Product" : "Add New Product to Catalogue"}
                 </h3>
               </div>
               <button
-                onClick={() => setIsProductModalOpen(false)}
+                onClick={() => {
+                  setIsProductModalOpen(false);
+                  setEditingProductId(null);
+                }}
                 className="text-[#6E655E] hover:text-[#1C1917] p-1 rounded cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -1152,7 +1218,10 @@ export default function AdminDashboardPage() {
               <div className="pt-4 border-t border-[#E7E0D4] flex items-center justify-end gap-3">
                 <button
                   type="button"
-                  onClick={() => setIsProductModalOpen(false)}
+                  onClick={() => {
+                    setIsProductModalOpen(false);
+                    setEditingProductId(null);
+                  }}
                   className="px-4 py-2 rounded-lg border border-[#D8CCBD] text-xs font-medium text-[#44403C] hover:bg-[#FAF8F5] cursor-pointer"
                 >
                   Cancel
@@ -1161,7 +1230,7 @@ export default function AdminDashboardPage() {
                   type="submit"
                   className="px-5 py-2 rounded-lg bg-[#1C1917] hover:bg-[#B38A38] text-white text-xs font-semibold tracking-wider uppercase transition-colors shadow-xs cursor-pointer"
                 >
-                  Save Product
+                  {editingProductId ? "Update Product" : "Save Product"}
                 </button>
               </div>
             </form>
