@@ -2,9 +2,10 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig } from "@/config/siteConfig";
 import { ContactModal } from "./ContactModal";
-import { FileText, FileDown, ArrowUpRight, Sparkles, Play, ChevronDown } from "lucide-react";
+import { FileText, FileDown, ArrowUpRight, ArrowRight, Sparkles, Play, ChevronDown } from "lucide-react";
 
 export function Hero() {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -142,36 +143,24 @@ export function Hero() {
                         </p>
                       </div>
 
-                      {/* Option 1: Antique Brass Idol */}
-                      <div className="flex items-center justify-between gap-2 rounded-xl hover:bg-[#FAF8F5] transition-colors p-1.5">
-                        <a
-                          href={siteConfig.cataloguePdfPath}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                      {/* Option 1: Antique Brass Idol -> Redirects to Products section */}
+                      <div className="rounded-xl hover:bg-[#FAF8F5] transition-colors p-1.5">
+                        <Link
+                          href="/products"
                           role="menuitem"
                           onClick={() => setIsCollectionMenuOpen(false)}
-                          className="flex-1 flex items-center justify-between px-2 py-1.5 text-left"
+                          className="flex items-center justify-between px-2 py-1.5 text-left"
                         >
                           <div>
                             <p className="font-serif text-sm font-semibold text-[#1C1917]">
                               Antique Brass Idol
                             </p>
                             <p className="text-[11px] text-[#785A1D]">
-                              View Official Catalogue PDF
+                              Browse All Brass Products
                             </p>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#B38A38] shrink-0" />
-                        </a>
-                        <a
-                          href={siteConfig.cataloguePdfPath}
-                          download="Advaita-Tattva-Antique-Brass-Catalogue.pdf"
-                          onClick={() => setIsCollectionMenuOpen(false)}
-                          className="p-2 rounded-lg border border-[#E7E0D4] bg-white text-[#44403C] hover:text-[#B38A38] hover:border-[#B38A38] transition-colors"
-                          title="Download Antique Brass Idol PDF"
-                          aria-label="Download Antique Brass Idol PDF"
-                        >
-                          <FileDown className="w-4 h-4" />
-                        </a>
+                          <ArrowRight className="w-4 h-4 text-[#B38A38] shrink-0" />
+                        </Link>
                       </div>
 
                       {/* Option 2: Silver Brass Idol */}

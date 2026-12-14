@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { siteConfig } from "@/config/siteConfig";
 import { ContactModal } from "./ContactModal";
-import { FileDown, FileText, Menu, X, ArrowUpRight, MoreVertical, Sparkles } from "lucide-react";
+import { FileDown, FileText, Menu, X, ArrowUpRight, ArrowRight, MoreVertical, Sparkles, ChevronDown } from "lucide-react";
 
 export function Header() {
   const pathname = usePathname();
@@ -14,8 +14,10 @@ export function Header() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
+  const [collectionMenuOpen, setCollectionMenuOpen] = useState(false);
   const desktopMenuRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const collectionMenuRef = useRef<HTMLDivElement>(null);
 
   const buddhaCount = siteConfig.products.filter((p) => p.category === "buddha").length;
   const hinduCount = siteConfig.products.filter((p) => p.category === "hindu").length;
@@ -26,8 +28,12 @@ export function Header() {
       const target = event.target as Node;
       const inDesktop = desktopMenuRef.current?.contains(target);
       const inMobile = mobileMenuRef.current?.contains(target);
+      const inCollection = collectionMenuRef.current?.contains(target);
       if (!inDesktop && !inMobile) {
         setCategoryMenuOpen(false);
+      }
+      if (!inCollection) {
+        setCollectionMenuOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -39,6 +45,7 @@ export function Header() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setCategoryMenuOpen(false);
+        setCollectionMenuOpen(false);
       }
     }
     document.addEventListener("keydown", handleKeyDown);
@@ -119,6 +126,68 @@ export function Header() {
             >
               About Us
             </Link>
+
+            {/* Explore Our Collection Dropdown (Brass Idol & Silver Idol) */}
+            <div className="relative" ref={collectionMenuRef}>
+              <button
+                type="button"
+                onClick={() => setCollectionMenuOpen((prev) => !prev)}
+                aria-expanded={collectionMenuOpen}
+                aria-haspopup="menu"
+                className="inline-flex items-center gap-1.5 py-1 text-[#44403C] hover:text-[#1C1917] transition-colors cursor-pointer"
+              >
+                <span>Explore Our Collection</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#B38A38] transition-transform duration-200 ${
+                    collectionMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {collectionMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Explore Our Collection Options"
+                  className="absolute left-0 mt-2.5 w-64 rounded-2xl bg-[#FAF8F5] border border-[#E7E0D4] shadow-2xl p-2 z-50 animate-fade-in"
+                >
+                  <Link
+                    href="/products"
+                    role="menuitem"
+                    onClick={() => setCollectionMenuOpen(false)}
+                    className="w-full text-left p-3 rounded-xl hover:bg-white hover:border-[#E7E0D4] border border-transparent transition-all group flex items-center justify-between gap-3"
+                  >
+                    <div>
+                      <p className="text-sm font-serif font-medium text-[#1C1917] group-hover:text-[#B38A38] transition-colors">
+                        Brass Idol
+                      </p>
+                      <p className="text-[11px] text-[#785A1D]">
+                        Browse Antique Brass Products
+                      </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#B38A38] shrink-0" />
+                  </Link>
+
+                  <a
+                    href={siteConfig.silverCataloguePdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    role="menuitem"
+                    onClick={() => setCollectionMenuOpen(false)}
+                    className="w-full text-left p-3 rounded-xl hover:bg-white hover:border-[#E7E0D4] border border-transparent transition-all group flex items-center justify-between gap-3"
+                  >
+                    <div>
+                      <p className="text-sm font-serif font-medium text-[#1C1917] group-hover:text-[#B38A38] transition-colors">
+                        Silver Idol
+                      </p>
+                      <p className="text-[11px] text-[#785A1D]">
+                        View Silver Brass Catalogue PDF
+                      </p>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#B38A38] shrink-0" />
+                  </a>
+                </div>
+              )}
+            </div>
 
             {/* Three-Dot Category Menu Dropdown */}
             <div className="relative" ref={desktopMenuRef}>
@@ -336,6 +405,31 @@ export function Header() {
               >
                 About Us
               </Link>
+
+              {/* Mobile Explore Our Collection */}
+              <div className="pt-2 pb-1 border-t border-[#E7E0D4]/70">
+                <p className="px-3 py-1 text-[10px] uppercase tracking-widest font-semibold text-[#785A1D]">
+                  Explore Our Collection
+                </p>
+                <div className="flex gap-2 px-1 pt-1">
+                  <Link
+                    href="/products"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex-1 py-2 px-3 text-xs rounded-lg border border-[#D8CCBD] bg-white text-[#1C1917] font-medium text-center"
+                  >
+                    Brass Idol
+                  </Link>
+                  <a
+                    href={siteConfig.silverCataloguePdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex-1 py-2 px-3 text-xs rounded-lg border border-[#D8CCBD] bg-white text-[#1C1917] font-medium text-center"
+                  >
+                    Silver Idol (PDF)
+                  </a>
+                </div>
+              </div>
 
               {/* Mobile Category Links */}
               <div className="pt-2 pb-1 border-t border-[#E7E0D4]/70">

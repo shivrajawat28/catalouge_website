@@ -98,11 +98,10 @@ export function CatalogueSection() {
                     setActiveCatalogue("antique");
                     setPreviewMode("cover");
                   }}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
-                    isAntique
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${isAntique
                       ? "bg-[#1C1917] text-white shadow-xs"
                       : "text-[#44403C] hover:text-[#1C1917]"
-                  }`}
+                    }`}
                 >
                   Antique Brass Idol
                 </button>
@@ -110,13 +109,12 @@ export function CatalogueSection() {
                   type="button"
                   onClick={() => {
                     setActiveCatalogue("silver");
-                    setPreviewMode("reader");
+                    setPreviewMode("cover");
                   }}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
-                    !isAntique
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${!isAntique
                       ? "bg-[#1C1917] text-white shadow-xs"
                       : "text-[#44403C] hover:text-[#1C1917]"
-                  }`}
+                    }`}
                 >
                   Silver Brass Idol
                 </button>
@@ -170,22 +168,20 @@ export function CatalogueSection() {
 
                     {/* View Mode Toggle */}
                     <div className="inline-flex rounded-lg bg-[#FAF8F5] p-0.5 border border-[#E7E0D4] text-[10px] font-semibold">
-                      {isAntique && (
-                        <button
-                          type="button"
-                          onClick={() => setPreviewMode("cover")}
-                          className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewMode === "cover"
-                            ? "bg-white text-[#1C1917] shadow-2xs font-bold"
-                            : "text-[#78716C] hover:text-[#1C1917]"
-                            }`}
-                        >
-                          Cover Page
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => setPreviewMode("cover")}
+                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewMode === "cover"
+                          ? "bg-white text-[#1C1917] shadow-2xs font-bold"
+                          : "text-[#78716C] hover:text-[#1C1917]"
+                          }`}
+                      >
+                        Cover Page
+                      </button>
                       <button
                         type="button"
                         onClick={() => setPreviewMode("reader")}
-                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewMode === "reader" || !isAntique
+                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewMode === "reader"
                           ? "bg-white text-[#1C1917] shadow-2xs font-bold"
                           : "text-[#78716C] hover:text-[#1C1917]"
                           }`}
@@ -197,8 +193,8 @@ export function CatalogueSection() {
 
                   {/* Main Preview Container */}
                   <div className="relative w-full aspect-[1/1.34] rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#E7E0D4] shadow-inner group">
-                    {isAntique && previewMode === "cover" ? (
-                      /* Actual First Page / Cover Render */
+                    {previewMode === "cover" ? (
+                      /* Actual Cover / Preview Render */
                       <a
                         href={activePdfPath}
                         target="_blank"
@@ -207,8 +203,8 @@ export function CatalogueSection() {
                         title={`Click to view ${activeLabel} PDF`}
                       >
                         <Image
-                          src="/catalogue/catalogue-cover.jpg"
-                          alt="Advaita Tattva Official Antique Brass Idol Catalogue Cover"
+                          src={isAntique ? "/catalogue/catalogue-cover.jpg" : "/catalogue/silver-catalogue-cover.jpg"}
+                          alt={`Advaita Tattva Official ${activeLabel} Catalogue Cover`}
                           fill
                           sizes="(max-width: 768px) 100vw, 500px"
                           priority
@@ -232,13 +228,26 @@ export function CatalogueSection() {
                         </div>
                       </a>
                     ) : (
-                      /* Live Interactive PDF Viewer */
-                      <iframe
-                        key={activePdfPath}
-                        src={`${activePdfPath}#toolbar=0&navpanes=0&view=Fit`}
-                        className="w-full h-full border-0"
-                        title={`Advaita Tattva ${activeLabel} Catalogue Preview`}
-                      />
+                      /* Live Interactive PDF Viewer with Mobile Fallback */
+                      <div className="relative w-full h-full">
+                        <iframe
+                          key={activePdfPath}
+                          src={`${activePdfPath}#toolbar=0&navpanes=0&view=Fit`}
+                          className="w-full h-full border-0"
+                          title={`Advaita Tattva ${activeLabel} Catalogue Preview`}
+                        />
+                        <div className="absolute bottom-3 left-0 right-0 flex justify-center pointer-events-none">
+                          <a
+                            href={activePdfPath}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1C1917]/90 text-white text-[10px] font-semibold tracking-wider uppercase shadow-lg hover:bg-[#B38A38] transition-colors"
+                          >
+                            <ArrowUpRight className="w-3 h-3" />
+                            <span>Open PDF Directly</span>
+                          </a>
+                        </div>
+                      </div>
                     )}
                   </div>
                 </div>
