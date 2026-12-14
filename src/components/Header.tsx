@@ -138,9 +138,8 @@ export function Header() {
               >
                 <span>Explore Our Collection</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#B38A38] transition-transform duration-200 ${
-                    collectionMenuOpen ? "rotate-180" : ""
-                  }`}
+                  className={`w-3.5 h-3.5 text-[#B38A38] transition-transform duration-200 ${collectionMenuOpen ? "rotate-180" : ""
+                    }`}
                 />
               </button>
 
@@ -158,7 +157,7 @@ export function Header() {
                   >
                     <div>
                       <p className="text-sm font-serif font-medium text-[#1C1917] group-hover:text-[#B38A38] transition-colors">
-                        Brass Idol
+                        Antique Brass Idol
                       </p>
                       <p className="text-[11px] text-[#785A1D]">
                         Browse Antique Brass Products
@@ -417,7 +416,7 @@ export function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex-1 py-2 px-3 text-xs rounded-lg border border-[#D8CCBD] bg-white text-[#1C1917] font-medium text-center"
                   >
-                    Brass Idol
+                    Antique Brass Idol
                   </Link>
                   <a
                     href={siteConfig.silverCataloguePdfPath}
