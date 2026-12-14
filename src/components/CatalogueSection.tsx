@@ -16,7 +16,17 @@ import {
 
 export function CatalogueSection() {
   const [pdfAvailable, setPdfAvailable] = useState<boolean>(true);
+  const [activeCatalogue, setActiveCatalogue] = useState<"antique" | "silver">("antique");
   const [previewMode, setPreviewMode] = useState<"cover" | "reader">("cover");
+
+  const isAntique = activeCatalogue === "antique";
+  const activePdfPath = isAntique
+    ? siteConfig.cataloguePdfPath
+    : siteConfig.silverCataloguePdfPath;
+  const activeDownloadName = isAntique
+    ? "Advaita-Tattva-Antique-Brass-Catalogue.pdf"
+    : "Advaita-Tattva-Silver-Brass-Catalogue.pdf";
+  const activeLabel = isAntique ? "Antique Brass Idol" : "Silver Brass Idol";
 
   useEffect(() => {
     // Check if catalogue PDF is available via status API, falling back to HEAD
@@ -45,7 +55,7 @@ export function CatalogueSection() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          
+
           {/* Left Column: Editorial Information & Actions */}
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#E7E0D4] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#785A1D] shadow-2xs">
@@ -68,7 +78,7 @@ export function CatalogueSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs text-[#57534E]">
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/80 border border-[#E7E0D4]/80">
                 <BookOpen className="w-4 h-4 text-[#B38A38] shrink-0" />
-                <span>Complete Collection &bull; 21 Pages</span>
+                <span>Minimum order quantity: 30kg</span>
               </div>
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/80 border border-[#E7E0D4]/80">
                 <Layers className="w-4 h-4 text-[#B38A38] shrink-0" />
@@ -76,22 +86,59 @@ export function CatalogueSection() {
               </div>
             </div>
 
+            {/* Catalogue Switcher (Antique Brass Idol & Silver Brass Idol) */}
+            <div className="pt-1">
+              <p className="text-[10px] uppercase tracking-widest font-semibold text-[#785A1D] mb-2">
+                Select Catalogue
+              </p>
+              <div className="inline-flex flex-wrap gap-2 p-1 rounded-full bg-white border border-[#E7E0D4] shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCatalogue("antique");
+                    setPreviewMode("cover");
+                  }}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
+                    isAntique
+                      ? "bg-[#1C1917] text-white shadow-xs"
+                      : "text-[#44403C] hover:text-[#1C1917]"
+                  }`}
+                >
+                  Antique Brass Idol
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCatalogue("silver");
+                    setPreviewMode("reader");
+                  }}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
+                    !isAntique
+                      ? "bg-[#1C1917] text-white shadow-xs"
+                      : "text-[#44403C] hover:text-[#1C1917]"
+                  }`}
+                >
+                  Silver Brass Idol
+                </button>
+              </div>
+            </div>
+
             {/* Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <a
-                href={siteConfig.cataloguePdfPath}
+                href={activePdfPath}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1C1917] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#292524] transition-all shadow-md group cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-[#C5A059]" />
-                <span>View Full Catalogue</span>
+                <span>View {activeLabel}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
               </a>
 
               <a
-                href={siteConfig.cataloguePdfPath}
-                download="Advaita-Tattva-Catalogue.pdf"
+                href={activePdfPath}
+                download={activeDownloadName}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#D8CCBD] bg-white text-[#1C1917] text-xs font-semibold tracking-wider uppercase hover:border-[#B38A38] hover:text-[#B38A38] transition-all shadow-2xs group cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[#B38A38] group-hover:translate-y-0.5 transition-transform" />
@@ -103,7 +150,7 @@ export function CatalogueSection() {
           {/* Right Column: PDF Preview Frame */}
           <div className="lg:col-span-6 flex justify-center">
             <div className="w-full max-w-md sm:max-w-lg rounded-2xl bg-white border border-[#E7E0D4] shadow-xl p-3 sm:p-4 flex flex-col relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-[#B38A38]/50">
-              
+
               {/* Outer decorative golden corner accents */}
               <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#B38A38]/40 z-20 pointer-events-none" />
               <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-[#B38A38]/40 z-20 pointer-events-none" />
@@ -117,31 +164,31 @@ export function CatalogueSection() {
                     <div className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-[#15803D]" />
                       <span className="text-[10px] uppercase font-bold tracking-wider text-[#785A1D]">
-                        Official Brochure &bull; 21 Pages
+                        Minimum order quantity: 30kg
                       </span>
                     </div>
 
                     {/* View Mode Toggle */}
                     <div className="inline-flex rounded-lg bg-[#FAF8F5] p-0.5 border border-[#E7E0D4] text-[10px] font-semibold">
-                      <button
-                        type="button"
-                        onClick={() => setPreviewMode("cover")}
-                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                          previewMode === "cover"
+                      {isAntique && (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewMode("cover")}
+                          className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewMode === "cover"
                             ? "bg-white text-[#1C1917] shadow-2xs font-bold"
                             : "text-[#78716C] hover:text-[#1C1917]"
-                        }`}
-                      >
-                        Cover Page
-                      </button>
+                            }`}
+                        >
+                          Cover Page
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => setPreviewMode("reader")}
-                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                          previewMode === "reader"
-                            ? "bg-white text-[#1C1917] shadow-2xs font-bold"
-                            : "text-[#78716C] hover:text-[#1C1917]"
-                        }`}
+                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewMode === "reader" || !isAntique
+                          ? "bg-white text-[#1C1917] shadow-2xs font-bold"
+                          : "text-[#78716C] hover:text-[#1C1917]"
+                          }`}
                       >
                         PDF Reader
                       </button>
@@ -150,18 +197,18 @@ export function CatalogueSection() {
 
                   {/* Main Preview Container */}
                   <div className="relative w-full aspect-[1/1.34] rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#E7E0D4] shadow-inner group">
-                    {previewMode === "cover" ? (
+                    {isAntique && previewMode === "cover" ? (
                       /* Actual First Page / Cover Render */
                       <a
-                        href={siteConfig.cataloguePdfPath}
+                        href={activePdfPath}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="relative block w-full h-full cursor-pointer overflow-hidden"
-                        title="Click to view full 21-page PDF"
+                        title={`Click to view ${activeLabel} PDF`}
                       >
                         <Image
                           src="/catalogue/catalogue-cover.jpg"
-                          alt="Advaita Tattva Official Miniature Brass Idol Catalogue Cover"
+                          alt="Advaita Tattva Official Antique Brass Idol Catalogue Cover"
                           fill
                           sizes="(max-width: 768px) 100vw, 500px"
                           priority
@@ -172,7 +219,7 @@ export function CatalogueSection() {
                         <div className="absolute inset-0 bg-[#1C1917]/20 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1917]/95 text-white text-xs font-semibold tracking-wider uppercase shadow-lg">
                             <Maximize2 className="w-3.5 h-3.5 text-[#C5A059]" />
-                            <span>Open Full Catalogue (21 Pages)</span>
+                            <span>Open {activeLabel} PDF</span>
                           </span>
                         </div>
 
@@ -187,9 +234,10 @@ export function CatalogueSection() {
                     ) : (
                       /* Live Interactive PDF Viewer */
                       <iframe
-                        src={`${siteConfig.cataloguePdfPath}#toolbar=0&navpanes=0&view=Fit`}
+                        key={activePdfPath}
+                        src={`${activePdfPath}#toolbar=0&navpanes=0&view=Fit`}
                         className="w-full h-full border-0"
-                        title="Advaita Tattva Official Product Catalogue Preview"
+                        title={`Advaita Tattva ${activeLabel} Catalogue Preview`}
                       />
                     )}
                   </div>

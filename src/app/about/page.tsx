@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsAppButton } from "@/components/WhatsAppButton";
 import { ContactModal } from "@/components/ContactModal";
+import { CatalogueSection } from "@/components/CatalogueSection";
 import {
   Sparkles,
   ArrowLeft,
@@ -394,6 +395,11 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* ============================================================ */}
+        {/* SECTION G — EXPLORE OUR COLLECTION (BOTH PDF CATALOGUES)     */}
+        {/* ============================================================ */}
+        <CatalogueSection />
       </main>
 
       <Footer />

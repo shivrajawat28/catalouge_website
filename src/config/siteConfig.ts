@@ -34,6 +34,7 @@ export interface SiteConfig {
   businessHours: string;
   studioAddress?: string;
   cataloguePdfPath: string;
+  silverCataloguePdfPath: string;
   products: ProductItem[];
   aboutContent: {
     hero: {
@@ -88,8 +89,9 @@ export const siteConfig: SiteConfig = {
   adminEmail: "advaitatattvaa@gmail.com",
   businessHours: "Monday to Saturday, 9:00 AM – 5:00 PM IST",
 
-  // PDF Catalogue Asset Path (Configured location for official brochure PDF)
+  // PDF Catalogue Asset Paths
   cataloguePdfPath: "/catalogue/advaita-tattva-catalogue.pdf",
+  silverCataloguePdfPath: "/catalogue/silver-brass-idol-catalogue.pdf",
 
   // Curated Products List — 100% Extracted from Official Brochure PDF & Product Flyers
   products: [

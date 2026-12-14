@@ -4,12 +4,36 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/siteConfig";
 import { ContactModal } from "./ContactModal";
-import { FileText, FileDown, ArrowUpRight, Sparkles, Play } from "lucide-react";
+import { FileText, FileDown, ArrowUpRight, Sparkles, Play, ChevronDown } from "lucide-react";
 
 export function Hero() {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isCollectionMenuOpen, setIsCollectionMenuOpen] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const collectionMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        collectionMenuRef.current &&
+        !collectionMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsCollectionMenuOpen(false);
+      }
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsCollectionMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -88,30 +112,101 @@ export function Hero() {
 
               {/* Two Primary Actions */}
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3.5">
-                {/* 1. EXPLORE OUR COLLECTION (with direct download companion) */}
-                <div className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-start rounded-full bg-[#1C1917] text-white shadow-md hover:bg-[#292524] transition-all">
-                  <a
-                    href={siteConfig.cataloguePdfPath}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-center"
+                {/* 1. EXPLORE OUR COLLECTION (2 Catalogue PDF Options) */}
+                <div className="relative w-full sm:w-auto" ref={collectionMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => setIsCollectionMenuOpen((prev) => !prev)}
+                    aria-expanded={isCollectionMenuOpen}
+                    aria-haspopup="menu"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-full bg-[#1C1917] text-white text-xs font-semibold tracking-wider uppercase shadow-md hover:bg-[#292524] transition-all cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-[#C5A059]" />
                     <span>EXPLORE OUR COLLECTION</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-                  </a>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 opacity-80 transition-transform duration-200 ${
+                        isCollectionMenuOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
 
-                  <span className="w-px h-5 bg-white/20" />
+                  {isCollectionMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Catalogue PDF Options"
+                      className="absolute left-0 mt-2 w-full sm:w-80 rounded-2xl bg-white border border-[#E7E0D4] shadow-2xl p-2 z-50 space-y-1"
+                    >
+                      <div className="px-3 py-1.5 border-b border-[#F0EAE1]">
+                        <p className="text-[10px] uppercase tracking-widest font-semibold text-[#785A1D]">
+                          Select Catalogue PDF
+                        </p>
+                      </div>
 
-                  <a
-                    href={siteConfig.cataloguePdfPath}
-                    download="Advaita-Tattva-Catalogue.pdf"
-                    className="p-3.5 hover:text-[#C5A059] transition-colors"
-                    title="Download PDF to device"
-                    aria-label="Download PDF Catalogue"
-                  >
-                    <FileDown className="w-4 h-4" />
-                  </a>
+                      {/* Option 1: Antique Brass Idol */}
+                      <div className="flex items-center justify-between gap-2 rounded-xl hover:bg-[#FAF8F5] transition-colors p-1.5">
+                        <a
+                          href={siteConfig.cataloguePdfPath}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          role="menuitem"
+                          onClick={() => setIsCollectionMenuOpen(false)}
+                          className="flex-1 flex items-center justify-between px-2 py-1.5 text-left"
+                        >
+                          <div>
+                            <p className="font-serif text-sm font-semibold text-[#1C1917]">
+                              Antique Brass Idol
+                            </p>
+                            <p className="text-[11px] text-[#785A1D]">
+                              View Official Catalogue PDF
+                            </p>
+                          </div>
+                          <ArrowUpRight className="w-4 h-4 text-[#B38A38] shrink-0" />
+                        </a>
+                        <a
+                          href={siteConfig.cataloguePdfPath}
+                          download="Advaita-Tattva-Antique-Brass-Catalogue.pdf"
+                          onClick={() => setIsCollectionMenuOpen(false)}
+                          className="p-2 rounded-lg border border-[#E7E0D4] bg-white text-[#44403C] hover:text-[#B38A38] hover:border-[#B38A38] transition-colors"
+                          title="Download Antique Brass Idol PDF"
+                          aria-label="Download Antique Brass Idol PDF"
+                        >
+                          <FileDown className="w-4 h-4" />
+                        </a>
+                      </div>
+
+                      {/* Option 2: Silver Brass Idol */}
+                      <div className="flex items-center justify-between gap-2 rounded-xl hover:bg-[#FAF8F5] transition-colors p-1.5">
+                        <a
+                          href={siteConfig.silverCataloguePdfPath}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          role="menuitem"
+                          onClick={() => setIsCollectionMenuOpen(false)}
+                          className="flex-1 flex items-center justify-between px-2 py-1.5 text-left"
+                        >
+                          <div>
+                            <p className="font-serif text-sm font-semibold text-[#1C1917]">
+                              Silver Brass Idol
+                            </p>
+                            <p className="text-[11px] text-[#785A1D]">
+                              View Silver Brass Catalogue PDF
+                            </p>
+                          </div>
+                          <ArrowUpRight className="w-4 h-4 text-[#B38A38] shrink-0" />
+                        </a>
+                        <a
+                          href={siteConfig.silverCataloguePdfPath}
+                          download="Advaita-Tattva-Silver-Brass-Catalogue.pdf"
+                          onClick={() => setIsCollectionMenuOpen(false)}
+                          className="p-2 rounded-lg border border-[#E7E0D4] bg-white text-[#44403C] hover:text-[#B38A38] hover:border-[#B38A38] transition-colors"
+                          title="Download Silver Brass Idol PDF"
+                          aria-label="Download Silver Brass Idol PDF"
+                        >
+                          <FileDown className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* 2. Inquiry for Bulk/B2B */}
